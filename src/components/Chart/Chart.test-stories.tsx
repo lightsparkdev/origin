@@ -383,6 +383,26 @@ export function BarBasic() {
   );
 }
 
+export function BarHorizontalNarrow() {
+  return (
+    <div style={{ width: 260 }}>
+      <Chart.Bar
+        orientation="horizontal"
+        data={[
+          { label: 'A', value: 10 },
+          { label: 'B', value: 40 },
+          { label: 'C', value: 95 },
+        ]}
+        series={[{ key: 'value', label: 'A very long series name for tooltip width' }]}
+        xKey="label"
+        height={200}
+        tooltip
+        data-testid="bar-chart-horizontal"
+      />
+    </div>
+  );
+}
+
 export function SankeyBasic() {
   return (
     <Chart.Sankey

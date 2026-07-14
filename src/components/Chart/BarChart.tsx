@@ -259,9 +259,18 @@ export const Bar = React.forwardRef<HTMLDivElement, BarChartProps>(
         if (tip) {
           if (isHorizontal) {
             const absY = PAD_TOP + (idx + 0.5) * slotSize;
+            const rightAnchor = padLeft + plotWidth + TOOLTIP_GAP;
             tip.style.top = `${absY}px`;
-            tip.style.left = `${padLeft + plotWidth + 8}px`;
-            tip.style.transform = 'none';
+            tip.style.display = '';
+            const tipW = tip.offsetWidth;
+            const fitsRight = rightAnchor + tipW <= width;
+            if (fitsRight) {
+              tip.style.left = `${rightAnchor}px`;
+              tip.style.transform = 'none';
+            } else {
+              tip.style.left = `${padLeft + plotWidth - TOOLTIP_GAP}px`;
+              tip.style.transform = 'translateX(-100%)';
+            }
           } else {
             const absX = padLeft + (idx + 0.5) * slotSize;
             const totalW = padLeft + plotWidth + padRight;
@@ -281,7 +290,7 @@ export const Bar = React.forwardRef<HTMLDivElement, BarChartProps>(
           tip.style.display = '';
         }
       },
-      [data.length, categoryLength, padLeft, padRight, slotSize, isHorizontal, plotWidth],
+      [data.length, categoryLength, padLeft, padRight, slotSize, isHorizontal, plotWidth, width],
     );
 
     const handleMouseLeave = React.useCallback(() => {
@@ -365,9 +374,18 @@ export const Bar = React.forwardRef<HTMLDivElement, BarChartProps>(
         const tip = tooltipRef.current;
         if (tip) {
           if (isHorizontal) {
+            const rightAnchor = padLeft + plotWidth + TOOLTIP_GAP;
             tip.style.top = `${PAD_TOP + (next + 0.5) * slotSize}px`;
-            tip.style.left = `${padLeft + plotWidth + 8}px`;
-            tip.style.transform = 'none';
+            tip.style.display = '';
+            const tipW = tip.offsetWidth;
+            const fitsRight = rightAnchor + tipW <= width;
+            if (fitsRight) {
+              tip.style.left = `${rightAnchor}px`;
+              tip.style.transform = 'none';
+            } else {
+              tip.style.left = `${padLeft + plotWidth - TOOLTIP_GAP}px`;
+              tip.style.transform = 'translateX(-100%)';
+            }
           } else {
             const absX = padLeft + (next + 0.5) * slotSize;
             const totalW = padLeft + plotWidth + padRight;
@@ -387,7 +405,7 @@ export const Bar = React.forwardRef<HTMLDivElement, BarChartProps>(
           tip.style.display = '';
         }
       },
-      [activeIndex, data, slotSize, padLeft, padRight, plotWidth, isHorizontal, onClickDatum, trackedClick, handleMouseLeave],
+      [activeIndex, data, slotSize, padLeft, padRight, plotWidth, isHorizontal, onClickDatum, trackedClick, handleMouseLeave, width],
     );
 
     const interactive = interactiveProp;
