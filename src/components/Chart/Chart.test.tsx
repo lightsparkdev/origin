@@ -25,6 +25,7 @@ import {
   SankeyBasic,
   FunnelBasic,
   BarBasic,
+  BarHorizontalNarrow,
 } from './Chart.test-stories';
 
 const axeConfig = {
@@ -747,6 +748,21 @@ test.describe('Keyboard interaction', () => {
     await expect(tooltip).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(tooltip).toBeHidden();
+  });
+
+  test('Horizontal bar chart: tooltip stays within the container on hover, not cropped off the right edge', async ({ mount, page }) => {
+    await mount(<BarHorizontalNarrow />);
+    const container = page.locator('[data-testid="bar-chart-horizontal"]');
+    const svg = container.locator('svg');
+    const svgBox = await svg.boundingBox();
+    if (!svgBox) throw new Error('svg not measured');
+    await page.mouse.move(svgBox.x + svgBox.width / 2, svgBox.y + svgBox.height - 10);
+    const tooltip = container.locator('> div[class*="tooltip"]').first();
+    await expect(tooltip).toBeVisible();
+    const containerBox = await container.boundingBox();
+    const tooltipBox = await tooltip.boundingBox();
+    if (!containerBox || !tooltipBox) throw new Error('boxes not measured');
+    expect(tooltipBox.x + tooltipBox.width).toBeLessThanOrEqual(containerBox.x + containerBox.width + 1);
   });
 
   test('Scatter chart: arrow keys show tooltip, Escape dismisses', async ({ mount, page }) => {
