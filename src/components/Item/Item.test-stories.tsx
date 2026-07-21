@@ -58,6 +58,15 @@ export function NonClickableItem() {
   return <Item title="Static item" clickable={false} />;
 }
 
+// Sizes
+export function CompactItem() {
+  return <Item title="Payment received" description="2 minutes ago" size="compact" />;
+}
+
+export function DefaultSizeItem() {
+  return <Item title="Payment received" description="2 minutes ago" />;
+}
+
 // States
 export function SelectedItem() {
   return (

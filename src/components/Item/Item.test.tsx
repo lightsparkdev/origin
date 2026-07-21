@@ -5,6 +5,8 @@ import {
   ItemWithLeading,
   ItemWithTrailing,
   ItemWithBothSlots,
+  CompactItem,
+  DefaultSizeItem,
   ClickableItem,
   NonClickableItem,
   SelectedItem,
@@ -46,6 +48,19 @@ test.describe('Item', () => {
       await expect(page.getByText('Settings')).toBeVisible();
       await expect(page.getByText('Manage your preferences')).toBeVisible();
       await expect(page.locator('svg')).toHaveCount(2);
+    });
+  });
+
+  test.describe('Sizes', () => {
+    test('compact item has data-size="compact"', async ({ mount, page }) => {
+      await mount(<CompactItem />);
+      await expect(page.locator('[data-size="compact"]')).toBeVisible();
+    });
+
+    test('default item has no data-size attribute', async ({ mount, page }) => {
+      await mount(<DefaultSizeItem />);
+      await expect(page.getByText('Payment received')).toBeVisible();
+      await expect(page.locator('[data-size]')).toHaveCount(0);
     });
   });
 
