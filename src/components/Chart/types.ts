@@ -102,7 +102,9 @@ export function resolveSeries(
   return [];
 }
 
+/** Fraction of each category slot left as gap; bars fill the remainder. */
 export const BAR_GROUP_GAP = 0.12;
+/** Horizontal px between side-by-side series bars within one category group. */
 export const BAR_ITEM_GAP = 1;
 
 /** Minimum vertical spacing (px) between tick labels at 11px font. */

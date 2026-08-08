@@ -48,3 +48,5 @@ export type { FunnelChartProps, FunnelStage } from './FunnelChart';
 
 export { Waterfall } from './WaterfallChart';
 export type { WaterfallChartProps, WaterfallSegment } from './WaterfallChart';
+
+export { BAR_GROUP_GAP, BAR_ITEM_GAP } from './types';
